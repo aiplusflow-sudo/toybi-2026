@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аяулы анамыздың 80 ЖАС мерейтойы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=Prata&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --cream: #fdfbf7;
+            --cream-dark: #f2ece2;
+            --warm-white: #fff9f0;
+            --gold: #d4af7a;
+            --gold-dark: #c19a5c;
+            --brown: rgb(98, 61, 9);
+            --brown-dark: rgb(36, 27, 21);
+            --brown-light: rgba(35, 24, 17, 0.08);
+            --accent-gold: rgb(168, 104, 16);
+            --white-card: rgba(255, 255, 255, 0.97);
+            --shadow: rgba(48, 31, 14, 0.10) 0px 24px 64px;
+            --border: 1px solid rgba(35, 24, 17, 0.08);
+        }
+
+        /* ===== PAGE FADE IN ===== */
+        @keyframes page-fadein {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== BASE ===== */
+        html { scroll-behavior: smooth; }
+
+        body {
+            color: var(--brown-dark);
+            font-family: 'Inter', sans-serif;
+            background-color: #f0e8d8;
+            /* Rich layered background */
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a86810' stroke-width='0.5' opacity='0.18'%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 38 Q70 49 60 60 Q50 49 60 38Z'/%3E%3Cpath d='M82 60 Q71 71 60 60 Q71 49 82 60Z'/%3E%3Cpath d='M60 82 Q50 71 60 60 Q70 71 60 82Z'/%3E%3Cpath d='M38 60 Q49 49 60 60 Q49 71 38 60Z'/%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3Ccircle cx='60' cy='38' r='2.5'/%3E%3Ccircle cx='82' cy='60' r='2.5'/%3E%3Ccircle cx='60' cy='82' r='2.5'/%3E%3Ccircle cx='38' cy='60' r='2.5'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='120' cy='0' r='2'/%3E%3Ccircle cx='0' cy='120' r='2'/%3E%3Ccircle cx='120' cy='120' r='2'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(160deg, #f8edd8 0%, #eddfc8 40%, #e8d5b8 100%);
+            background-repeat: repeat;
+            background-size: 120px auto, 100%;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 20px 60px;
+            gap: 0;
+            animation: page-fadein 0.9s ease both;
+        }
+
+        /* ===== ANIMATION UTILITY ===== */
+        .hero,
+        .card {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero.is-visible,
+        .card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== LANGUAGE SWITCHER ===== */
+        .lang-switcher {
+            width: min(100%, 460px);
+            margin: 0 auto 0;
+            display: flex;
+            justify-content: center;
+            padding: 10px 16px 12px;
+            gap: 0;
+            align-items: center;
+            background: rgba(255,255,255,0.55);
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 2px 12px rgba(168,104,16,0.10);
+            border: 1px solid rgba(168,104,16,0.18);
+            margin-bottom: 16px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--brown);
+            opacity: 0.45;
+            padding: 6px 18px;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            transition: opacity 0.2s, background 0.2s;
+            border-radius: 999px;
+        }
+
+        .lang-btn--active {
+            opacity: 1;
+            background: linear-gradient(135deg, #fff9f0, #e8c87a);
+            box-shadow: 0 2px 8px rgba(168,104,16,0.18);
+        }
+
+        .lang-sep {
+            color: var(--brown);
+            opacity: 0.25;
+            font-size: 14px;
+        }
+
+        /* ===== CARD BASE ===== */
+        .hero,
+        .card {
+            width: min(100%, 460px);
+            margin: 0 auto 0;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            background: var(--white-card);
+        }
+
+        /* Rounded corners on first and last cards */
+        .hero {
+            border-radius: 20px 20px 0 0;
+        }
+        .card:last-child {
+            border-radius: 0 0 20px 20px;
+        }
+
+        .card {
+            padding: 36px 28px;
+            margin-top: -1px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 52px 28px 40px;
+            background-color: var(--warm-white);
+            background-image:
+                radial-gradient(circle at center top, rgba(212, 175, 122, 0.28), transparent 50%),
+                linear-gradient(var(--warm-white) 0%, rgb(247, 239, 228) 100%);
+            border-bottom: 1px solid rgba(168, 104, 16, 0.18);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== CSS ORNAMENT PATTERN ===== */
+        .hero__bg-pattern {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.20;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23a86810' stroke-width='0.7'%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 26 Q47 33 40 40 Q33 33 40 26Z'/%3E%3Cpath d='M54 40 Q47 47 40 40 Q47 33 54 40Z'/%3E%3Cpath d='M40 54 Q33 47 40 40 Q47 47 40 54Z'/%3E%3Cpath d='M26 40 Q33 33 40 40 Q33 47 26 40Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='40' cy='26' r='2'/%3E%3Ccircle cx='54' cy='40' r='2'/%3E%3Ccircle cx='40' cy='54' r='2'/%3E%3Ccircle cx='26' cy='40' r='2'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='80' cy='0' r='2'/%3E%3Ccircle cx='0' cy='80' r='2'/%3E%3Ccircle cx='80' cy='80' r='2'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 80px auto;
+        }
+
+        /* ===== MEDALLION — bigger & more ornate ===== */
+        .hero__medallion {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            margin: 0 auto 28px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 38% 32%, #fffdf5, #f8edd5 55%, #e4c88a);
+            border: none;
+            box-shadow:
+                0 0 0 3px var(--gold),
+                0 0 0 7px rgba(212, 175, 122, 0.25),
+                0 0 0 12px rgba(168, 104, 16, 0.10),
+                0 12px 48px rgba(168, 104, 16, 0.30);
+            will-change: box-shadow;
+            animation: medallion-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes medallion-glow {
+            from { box-shadow: 0 0 0 3px var(--gold), 0 0 0 7px rgba(212,175,122,0.22), 0 0 0 12px rgba(168,104,16,0.08), 0 12px 48px rgba(168,104,16,0.22); }
+            to   { box-shadow: 0 0 0 3px var(--gold-dark), 0 0 0 8px rgba(212,175,122,0.30), 0 0 0 15px rgba(168,104,16,0.14), 0 16px 56px rgba(168,104,16,0.38); }
+        }
+
+        .hero__medallion svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero__eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            opacity: 0.55;
+            margin-bottom: 12px;
+            color: var(--brown-dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== "80" — Giant, glowing, celebratory ===== */
+        .hero__age-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__age {
+            font-family: 'Cormorant Garamond', 'Prata', Georgia, serif;
+            font-size: 96px;
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            font-variant-numeric: lining-nums;
+            /* Gold text gradient */
+            background: linear-gradient(160deg, #e8c060 0%, #a86810 45%, #d4a040 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* Glow under text */
+            filter: drop-shadow(0 4px 18px rgba(168,104,16,0.35));
+            will-change: filter;
+            animation: age-shine 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes age-shine {
+            from { filter: drop-shadow(0 4px 16px rgba(168,104,16,0.28)); }
+            to   { filter: drop-shadow(0 6px 28px rgba(168,104,16,0.52)); }
+        }
+
+        .hero__age-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: var(--brown);
+            font-weight: 500;
+            margin-bottom: 12px;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            opacity: 0.75;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__age-word {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            opacity: 0.85;
+        }
+
+        /* ===== NAME — highlighted, premium ===== */
+        .hero__name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 28px;
+            letter-spacing: 0.04em;
+            position: relative;
+            z-index: 1;
+            /* Subtle gold underline accent */
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+        .hero__name::after {
+            content: '';
+            display: block;
+            margin: 8px auto 0;
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            border-radius: 2px;
+        }
+
+        /* Ornament divider */
+        .ornament-divider {
+            display: block;
+            width: 220px;
+            height: 2px;
+            margin: 0 auto 28px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(168, 104, 16, 0.3) 20%,
+                var(--accent-gold) 50%,
+                rgba(168, 104, 16, 0.3) 80%,
+                transparent 100%
+            );
+            position: relative;
+            z-index: 1;
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 8px;
+            color: var(--accent-gold);
+        }
+        .ornament-divider::before { left: calc(50% - 30px); }
+        .ornament-divider::after  { right: calc(50% - 30px); }
+
+        /* ===== INVITE TEXT ===== */
+        .hero__invite-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--accent-gold);
+            line-height: 1.25;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SECTION CARD ===== */
+        .card__heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--brown);
+            text-align: center;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: 0.03em;
+        }
+
+        .card__heading--small {
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.75;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+        }
+
+        .card__text {
+            font-size: 18px;
+            line-height: 1.85;
+            color: var(--brown);
+            opacity: 0.88;
+            text-align: center;
+            margin-bottom: 24px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        .card__subheading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--brown);
+            text-align: center;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            opacity: 0.7;
+        }
+
+        .card__subheading--host {
+            font-size: 28px;
+            margin-top: 12px;
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        /* ===== COUNTDOWN — beautiful styled boxes ===== */
+        .countdown-section {
+            text-align: center;
+            background: linear-gradient(135deg, #fffdf8 0%, #fef6e8 100%);
+        }
+
+        .countdown {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown__unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border-radius: 14px;
+            padding: 16px 14px 12px;
+            min-width: 72px;
+            border: 1.5px solid rgba(168, 104, 16, 0.14);
+            box-shadow:
+                0 4px 16px rgba(168, 104, 16, 0.10),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .countdown__num {
+            font-family: 'Prata', serif;
+            font-size: 44px;
+            color: var(--accent-gold);
+            line-height: 1;
+            min-width: 56px;
+            text-align: center;
+            transition: opacity 0.15s ease;
+        }
+
+        /* Pulse animation on seconds */
+        .countdown__num--tick {
+            animation: num-tick 0.28s ease;
+        }
+
+        @keyframes num-tick {
+            0%   { opacity: 1; transform: scale(1); }
+            35%  { opacity: 0.45; transform: scale(0.90); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .countdown__label {
+            font-size: 10px;
+            letter-spacing: 0.20em;
+            color: var(--brown);
+            opacity: 0.55;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .countdown__sep {
+            font-family: 'Prata', serif;
+            font-size: 38px;
+            color: var(--accent-gold);
+            opacity: 0.4;
+            margin-bottom: 28px;
+            will-change: opacity;
+            animation: sep-pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes sep-pulse {
+            0%, 100% { opacity: 0.4; }
+            50%       { opacity: 0.12; }
+        }
+
+        /* ===== LIGHT CARD ===== */
+        .card--light {
+            background: var(--warm-white);
+            border: 1.5px solid rgba(168, 104, 16, 0.30);
+        }
+
+        .card__label {
+            font-size: 13px;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--brown);
+            opacity: 0.65;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .card__value {
+            font-family: 'Prata', Georgia, serif;
+            font-size: 30px;
+            font-weight: 400;
+            color: var(--brown);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .card__value--large {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .card__flex-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .card__venue {
+            font-family: 'Prata', Georgia, serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--brown);
+            opacity: 0.88;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .calendar__mini-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: var(--brown);
+            opacity: 0.6;
+            text-align: center;
+            margin-bottom: 14px;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 24px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brown-dark);
+            background-color: var(--gold);
+            text-decoration: none;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: rgba(48, 31, 14, 0.18) 0px 12px 28px;
+            background-color: var(--gold-dark);
+        }
+
+        .btn--2gis {
+            width: 100%;
+            min-height: 58px;
+            padding: 0 28px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            letter-spacing: 0.04em;
+            color: var(--brown-dark);
+            background: linear-gradient(135deg, #fff9f0 0%, #d4af7a 40%, #c19a5c 100%);
+            border: 1.5px solid rgba(168, 104, 16, 0.45);
+            border-radius: 999px;
+            text-decoration: none;
+            cursor: pointer;
+            gap: 10px;
+            box-shadow:
+                0 8px 32px rgba(168, 104, 16, 0.20),
+                0 2px 8px rgba(48, 31, 14, 0.12),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+            transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+        }
+
+        .btn--2gis:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #fffdf7 0%, #e4c48c 40%, #d4af7a 100%);
+            box-shadow:
+                0 16px 42px rgba(168, 104, 16, 0.30),
+                0 4px 14px rgba(48, 31, 14, 0.18);
+        }
+
+        .btn--2gis:active { transform: translateY(0); }
+
+        .btn__icon {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .btn__icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ===== CALENDAR ===== */
+        .calendar {
+            width: 100%;
+            text-align: center;
+            font-size: 16px;
+            color: var(--brown);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .calendar__weekdays,
+        .calendar__grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar__weekdays { margin-bottom: 6px; }
+
+        .calendar__weekday {
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            opacity: 0.60;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .calendar__cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.2em;
+            font-size: 19px;
+        }
+
+        .calendar__cell--empty {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .calendar__day {
+            display: inline-grid;
+            place-items: center;
+            position: relative;
+            min-width: 2em;
+            min-height: 2em;
+            line-height: 1;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        /* ===== ACTIVE CALENDAR DAY ===== */
+        .calendar__day--active {
+            color: #fff;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af7a 0%, #a86810 100%);
+            border-radius: 50%;
+            box-shadow:
+                0 3px 12px rgba(168, 104, 16, 0.45),
+                0 0 0 3px rgba(168,104,16,0.15);
+            will-change: box-shadow;
+            animation: active-day-pulse 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes active-day-pulse {
+            from { box-shadow: 0 3px 12px rgba(168,104,16,0.40), 0 0 0 3px rgba(168,104,16,0.12); }
+            to   { box-shadow: 0 5px 20px rgba(168,104,16,0.60), 0 0 0 5px rgba(168,104,16,0.20); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .page { padding: 20px 14px 48px; }
+            .lang-switcher { padding: 8px 10px 8px; }
+            .hero { padding: 44px 20px 36px; }
+            .hero__age { font-size: 80px; }
+            .hero__age-word { font-size: 34px; }
+            .hero__name { font-size: 32px; }
+            .hero__invite-text { font-size: 30px; }
+            .card { padding: 28px 18px; }
+            .card__heading { font-size: 24px; }
+            .card__value { font-size: 26px; }
+            .card__venue { font-size: 17px; }
+            .countdown { gap: 4px; }
+            .countdown__unit { min-width: 54px; padding: 10px 8px 8px; }
+            .countdown__num { font-size: 32px; min-width: 44px; }
+            .countdown__sep { font-size: 28px; margin-bottom: 22px; }
+            .countdown__label { font-size: 9px; letter-spacing: 0.12em; }
+        }
+
+        @media (max-width: 360px) {
+            .countdown__unit { min-width: 46px; padding: 8px 6px; }
+            .countdown__num { font-size: 28px; min-width: 36px; }
+            .countdown__sep { font-size: 24px; }
+            .card { padding: 22px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ===== LANGUAGE SWITCHER ===== -->
+    <div class="lang-switcher">
+        <button class="lang-btn lang-btn--active" id="btn-kk" onclick="setLang('kk')" type="button">ҚАЗ</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')" type="button">РУС</button>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero is-visible">
+        <div class="hero__bg-pattern" aria-hidden="true"></div>
+
+        <div style="position: relative; z-index: 1; width: 100%;">
+
+            <!-- Floral SVG Medallion with МТ monogram — enlarged & more ornate -->
+            <div class="hero__medallion" aria-label="Монограмма МТ">
+                <svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bgGrad" cx="38%" cy="32%" r="65%">
+                            <stop offset="0%" stop-color="#fffdf5"/>
+                            <stop offset="60%" stop-color="#f8edd5"/>
+                            <stop offset="100%" stop-color="#e4c07a"/>
+                        </radialGradient>
+                        <radialGradient id="innerGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fffef8"/>
+                            <stop offset="100%" stop-color="#f5e8cc"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Background circle -->
+                    <circle cx="85" cy="85" r="83" fill="url(#bgGrad)"/>
+
+                    <!-- Decorative rings -->
+                    <circle cx="85" cy="85" r="80" fill="none" stroke="#c19a5c" stroke-width="0.8" opacity="0.5"/>
+                    <circle cx="85" cy="85" r="74" fill="none" stroke="#d4af7a" stroke-width="0.5" opacity="0.35"/>
+                    <circle cx="85" cy="85" r="67" fill="none" stroke="#c19a5c" stroke-width="0.4" opacity="0.25" stroke-dasharray="4 4"/>
+
+                    <!-- === FLORAL WREATH === -->
+                    <!-- Top flower -->
+                    <g transform="translate(85,20)">
+                        <ellipse rx="6.5" ry="9" fill="#c19a5c" opacity="0.85"/>
+                        <ellipse rx="5" ry="7" transform="rotate(45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="5" ry="7" transform="rotate(-45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="4" ry="5" transform="rotate(90)" fill="#c19a5c" opacity="0.60"/>
+                        <circle r="3" fill="#a86810" opacity="0.90"/>
+                    </g>
+                    <!-- Bottom flower -->
+                    <g transform="translate(85,150)">
+                        <ellipse rx="6.5" ry="9" fill="#c19a5c" opacity="0.85"/>
+                        <ellipse rx="5" ry="7" transform="rotate(45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="5" ry="7" transform="rotate(-45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="4" ry="5" transform="rotate(90)" fill="#c19a5c" opacity="0.60"/>
+                        <circle r="3" fill="#a86810" opacity="0.90"/>
+                    </g>
+                    <!-- Left flower -->
+                    <g transform="translate(20,85)">
+                        <ellipse rx="9" ry="6.5" fill="#c19a5c" opacity="0.85"/>
+                        <ellipse rx="7" ry="5" transform="rotate(45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="7" ry="5" transform="rotate(-45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="5" ry="4" fill="#c19a5c" opacity="0.60"/>
+                        <circle r="3" fill="#a86810" opacity="0.90"/>
+                    </g>
+                    <!-- Right flower -->
+                    <g transform="translate(150,85)">
+                        <ellipse rx="9" ry="6.5" fill="#c19a5c" opacity="0.85"/>
+                        <ellipse rx="7" ry="5" transform="rotate(45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="7" ry="5" transform="rotate(-45)" fill="#d4af7a" opacity="0.70"/>
+                        <ellipse rx="5" ry="4" fill="#c19a5c" opacity="0.60"/>
+                        <circle r="3" fill="#a86810" opacity="0.90"/>
+                    </g>
+
+                    <!-- Diagonal buds -->
+                    <g transform="translate(40,40) rotate(-45)">
+                        <ellipse rx="4.5" ry="6.5" fill="#c8a55a" opacity="0.72"/>
+                        <circle r="2.2" fill="#a86810" opacity="0.82"/>
+                    </g>
+                    <g transform="translate(130,40) rotate(45)">
+                        <ellipse rx="4.5" ry="6.5" fill="#c8a55a" opacity="0.72"/>
+                        <circle r="2.2" fill="#a86810" opacity="0.82"/>
+                    </g>
+                    <g transform="translate(40,130) rotate(45)">
+                        <ellipse rx="4.5" ry="6.5" fill="#c8a55a" opacity="0.72"/>
+                        <circle r="2.2" fill="#a86810" opacity="0.82"/>
+                    </g>
+                    <g transform="translate(130,130) rotate(-45)">
+                        <ellipse rx="4.5" ry="6.5" fill="#c8a55a" opacity="0.72"/>
+                        <circle r="2.2" fill="#a86810" opacity="0.82"/>
+                    </g>
+
+                    <!-- Leaf arcs -->
+                    <path d="M34 50 Q43 36 55 32" fill="none" stroke="#8a6820" stroke-width="1.2" opacity="0.5"/>
+                    <path d="M40 46 Q46 36 53 34" fill="#9a7825" opacity="0.32"/>
+                    <path d="M136 50 Q127 36 115 32" fill="none" stroke="#8a6820" stroke-width="1.2" opacity="0.5"/>
+                    <path d="M130 46 Q124 36 117 34" fill="#9a7825" opacity="0.32"/>
+                    <path d="M34 120 Q43 134 55 138" fill="none" stroke="#8a6820" stroke-width="1.2" opacity="0.5"/>
+                    <path d="M40 124 Q46 134 53 136" fill="#9a7825" opacity="0.32"/>
+                    <path d="M136 120 Q127 134 115 138" fill="none" stroke="#8a6820" stroke-width="1.2" opacity="0.5"/>
+                    <path d="M130 124 Q124 134 117 136" fill="#9a7825" opacity="0.32"/>
+
+                    <!-- Inner circle frame for monogram -->
+                    <circle cx="85" cy="85" r="37" fill="url(#innerGrad)"/>
+                    <circle cx="85" cy="85" r="37" fill="none" stroke="#c19a5c" stroke-width="1.5" opacity="0.70"/>
+                    <circle cx="85" cy="85" r="33" fill="none" stroke="#d4af7a" stroke-width="0.6" opacity="0.45"/>
+
+                    <!-- МТ MONOGRAM -->
+                    <text
+                        x="85" y="97"
+                        text-anchor="middle"
+                        font-family="Georgia, 'Times New Roman', serif"
+                        font-size="32"
+                        font-weight="400"
+                        fill="#a86810"
+                        letter-spacing="3"
+                        opacity="0.95"
+                    >МТ</text>
+
+                    <!-- Dots around inner ring -->
+                    <circle cx="85" cy="49" r="1.5" fill="#c19a5c" opacity="0.65"/>
+                    <circle cx="85" cy="121" r="1.5" fill="#c19a5c" opacity="0.65"/>
+                    <circle cx="49" cy="85" r="1.5" fill="#c19a5c" opacity="0.65"/>
+                    <circle cx="121" cy="85" r="1.5" fill="#c19a5c" opacity="0.65"/>
+                </svg>
+            </div>
+
+            <h1 class="hero__eyebrow" data-kk="Мерейтой" data-ru="Юбилей">Мерейтой</h1>
+
+            <div class="hero__age-row">
+              <div class="hero__age" data-kk="80" data-ru="80">80</div>
+              <div class="hero__age-word" data-kk="ЖАС" data-ru="лет">ЖАС</div>
+            </div>
+            <div class="hero__age-sub" data-kk="Аяулы анамыздың мерейтойы" data-ru="Юбилей нашей дорогой мамы">Аяулы анамыздың мерейтойы</div>
+            <div class="hero__name" data-kk="Майра Төлекқызы" data-ru="Майра Толековна">Майра Төлекқызы</div>
+
+            <span class="ornament-divider" aria-hidden="true"></span>
+
+            <p class="hero__invite-text" data-kk="Мерейтойға<br>шақыру" data-ru="Приглашение<br>на торжество">Мерейтойға<br>шақыру</p>
+        </div>
+    </section>
+
+    <!-- ===== COUNTDOWN TIMER ===== -->
+    <section class="card countdown-section" id="countdown-section">
+        <p class="card__heading card__heading--small" data-kk="Мерейтойға дейін қалды" data-ru="До торжества осталось">Мерейтойға дейін қалды</p>
+        <div class="countdown">
+            <div class="countdown__unit">
+                <span class="countdown__num" id="cd-days">--</span>
+                <span class="countdown__label" data-kk="КҮН" data-ru="ДНЕЙ">КҮН</span>
+            </div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__unit">
+                <span class="countdown__num" id="cd-hours">--</span>
+                <span class="countdown__label" data-kk="САҒАТ" data-ru="ЧАСОВ">САҒАТ</span>
+            </div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__unit">
+                <span class="countdown__num" id="cd-mins">--</span>
+                <span class="countdown__label" data-kk="МИНУТ" data-ru="МИНУТ">МИНУТ</span>
+            </div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__unit">
+                <span class="countdown__num" id="cd-secs">--</span>
+                <span class="countdown__label" data-kk="СЕКУНД" data-ru="СЕКУНД">СЕКУНД</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INVITATION CARD ===== -->
+    <section class="card">
+        <h2 class="card__heading" data-kk="ҚҰРМЕТТІ ҚОНАҚ!" data-ru="Дорогие друзья и родные!">ҚҰРМЕТТІ ҚОНАҚ!</h2>
+
+        <p class="card__text" data-kk="Сіздерді аяулы анамыз, ардақты әжеміздің 80 жасқа толған мерейтойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!" data-ru="Приглашаем вас разделить с нами радость торжественного дастархана в честь 80-летия нашей дорогой мамы и любимой бабушки!">Сіздерді аяулы анамыз, ардақты әжеміздің 80 жасқа толған мерейтойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
+        <p class="card__text" data-kk="Өмірдің үлкен белесінде бас қосып, қуанышымызбен бөлісуге келіңіздер!" data-ru="Приходите разделить с нами радость этого особенного дня!">Өмірдің үлкен белесінде бас қосып, қуанышымызбен бөлісуге келіңіздер!</p>
+
+        <span class="ornament-divider" aria-hidden="true"></span>
+
+        <p class="card__subheading" data-kk="Той иелері:" data-ru="Организаторы:">Той иелері:</p>
+        <p class="card__subheading card__subheading--host" data-kk="Балалары мен немерелері" data-ru="Дети и внуки">Балалары мен немерелері</p>
+    </section>
+
+    <!-- ===== DATE & TIME + CALENDAR CARD ===== -->
+    <section class="card card--light">
+        <p class="card__label" data-kk="Тойдың басталу уақыты" data-ru="Начало торжества">Тойдың басталу уақыты</p>
+
+        <div class="card__flex-group" style="gap:16px;">
+            <div class="card__value card__value--large" data-kk="15 тамыз 2026 жыл" data-ru="15 августа 2026 года">15 тамыз 2026 жыл</div>
+            <div class="card__value">18:00</div>
+        </div>
+
+        <div class="card__flex-group">
+            <p class="card__venue" data-kk="«Салтанат Сарайы» мейрамханасы" data-ru="Ресторан «Салтанат Сарайы»">«Салтанат Сарайы» мейрамханасы</p>
+
+            <a href="https://2gis.kz/" target="_blank" rel="noopener" class="btn btn--2gis">
+                <span class="btn__icon">
+                    <!-- SVG map pin icon replacing emoji -->
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#a86810" opacity="0.9"/>
+                        <circle cx="12" cy="9" r="2.5" fill="#fff9f0"/>
+                    </svg>
+                </span>
+                <span data-kk="2GIS арқылы ашу" data-ru="Открыть в 2GIS">2GIS арқылы ашу</span>
+            </a>
+        </div>
+
+        <span class="ornament-divider" style="margin-top:16px;" aria-hidden="true"></span>
+
+        <p class="calendar__mini-title" data-kk="Белгіленген күн" data-ru="Назначенная дата">Белгіленген күн</p>
+
+        <div class="calendar">
+            <div class="calendar__weekdays" id="cal-weekdays">
+                <div class="calendar__weekday" data-kk="ДС" data-ru="ПН">ДС</div>
+                <div class="calendar__weekday" data-kk="СС" data-ru="ВТ">СС</div>
+                <div class="calendar__weekday" data-kk="СР" data-ru="СР">СР</div>
+                <div class="calendar__weekday" data-kk="БС" data-ru="ЧТ">БС</div>
+                <div class="calendar__weekday" data-kk="ЖМ" data-ru="ПТ">ЖМ</div>
+                <div class="calendar__weekday" data-kk="СБ" data-ru="СБ">СБ</div>
+                <div class="calendar__weekday" data-kk="ЖС" data-ru="ВС">ЖС</div>
+            </div>
+
+            <div class="calendar__grid">
+                <!-- August 2026 starts on Saturday (СБ = column 6) -->
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell"><span class="calendar__day">1</span></div>
+                <div class="calendar__cell"><span class="calendar__day">2</span></div>
+                <div class="calendar__cell"><span class="calendar__day">3</span></div>
+                <div class="calendar__cell"><span class="calendar__day">4</span></div>
+                <div class="calendar__cell"><span class="calendar__day">5</span></div>
+                <div class="calendar__cell"><span class="calendar__day">6</span></div>
+                <div class="calendar__cell"><span class="calendar__day">7</span></div>
+                <div class="calendar__cell"><span class="calendar__day">8</span></div>
+                <div class="calendar__cell"><span class="calendar__day">9</span></div>
+                <div class="calendar__cell"><span class="calendar__day">10</span></div>
+                <div class="calendar__cell"><span class="calendar__day">11</span></div>
+                <div class="calendar__cell"><span class="calendar__day">12</span></div>
+                <div class="calendar__cell"><span class="calendar__day">13</span></div>
+                <div class="calendar__cell"><span class="calendar__day">14</span></div>
+                <div class="calendar__cell"><span class="calendar__day calendar__day--active">15</span></div>
+                <div class="calendar__cell"><span class="calendar__day">16</span></div>
+                <div class="calendar__cell"><span class="calendar__day">17</span></div>
+                <div class="calendar__cell"><span class="calendar__day">18</span></div>
+                <div class="calendar__cell"><span class="calendar__day">19</span></div>
+                <div class="calendar__cell"><span class="calendar__day">20</span></div>
+                <div class="calendar__cell"><span class="calendar__day">21</span></div>
+                <div class="calendar__cell"><span class="calendar__day">22</span></div>
+                <div class="calendar__cell"><span class="calendar__day">23</span></div>
+                <div class="calendar__cell"><span class="calendar__day">24</span></div>
+                <div class="calendar__cell"><span class="calendar__day">25</span></div>
+                <div class="calendar__cell"><span class="calendar__day">26</span></div>
+                <div class="calendar__cell"><span class="calendar__day">27</span></div>
+                <div class="calendar__cell"><span class="calendar__day">28</span></div>
+                <div class="calendar__cell"><span class="calendar__day">29</span></div>
+                <div class="calendar__cell"><span class="calendar__day">30</span></div>
+                <div class="calendar__cell"><span class="calendar__day">31</span></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+                <div class="calendar__cell calendar__cell--empty" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ===== STAGGER ANIMATION — IntersectionObserver ===== */
+    var animatedElements = document.querySelectorAll('.card');
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    animatedElements.forEach(function (el, i) {
+        el.style.transitionDelay = (i * 0.16) + 's';
+        observer.observe(el);
+    });
+
+    /* ===== LANGUAGE SWITCHER ===== */
+    var currentLang = localStorage.getItem('inviteLang') || 'kk';
+
+    function setLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('inviteLang', lang);
+
+        document.querySelectorAll('[data-kk]').forEach(function (el) {
+            var translated = el.getAttribute('data-' + lang);
+            if (translated !== null) {
+                el.innerHTML = translated;
+            }
+        });
+
+        document.getElementById('btn-kk').classList.toggle('lang-btn--active', lang === 'kk');
+        document.getElementById('btn-ru').classList.toggle('lang-btn--active', lang === 'ru');
+    }
+
+    window.setLang = setLang;
+    window.addEventListener('DOMContentLoaded', function () { setLang(currentLang); });
+
+    /* ===== COUNTDOWN TIMER with tick animation ===== */
+    var TARGET = new Date('2026-08-15T18:00:00+05:00').getTime();
+    var countdownSection = document.getElementById('countdown-section');
+    var cdDays  = document.getElementById('cd-days');
+    var cdHours = document.getElementById('cd-hours');
+    var cdMins  = document.getElementById('cd-mins');
+    var cdSecs  = document.getElementById('cd-secs');
+    var prevSec = -1;
+
+    function tickAnimate(el) {
+        el.classList.remove('countdown__num--tick');
+        void el.offsetWidth;
+        el.classList.add('countdown__num--tick');
+    }
+
+    function updateCountdown() {
+        var now = Date.now();
+        var diff = TARGET - now;
+
+        if (diff <= 0) {
+            if (countdownSection) countdownSection.style.display = 'none';
+            return;
+        }
+
+        if (countdownSection) countdownSection.style.display = '';
+
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+
+        cdDays.textContent  = String(d).padStart(2, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent  = String(m).padStart(2, '0');
+        cdSecs.textContent  = String(s).padStart(2, '0');
+
+        if (s !== prevSec) {
+            tickAnimate(cdSecs);
+            if (s === 59) tickAnimate(cdMins);
+            prevSec = s;
+        }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+})();
+</script>
+
+</body>
+</html>
